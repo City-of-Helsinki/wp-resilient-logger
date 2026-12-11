@@ -51,7 +51,10 @@ final class WSALLogSource implements AbstractLogSource
 			'is_sent' => isset( $row['is_sent'] ) ? (bool) $row['is_sent'] : false,
 			'message' => (string) ($row['message'] ?? ''),
 			'meta' => $row['meta_values'] ?? array(),
-			'created_on' => new \DateTimeImmutable( $row['created_at'] ?? 'now' ),
+			'created_on' => \DateTimeImmutable::createFromFormat(
+				"U\.u",
+				sprintf( '%1.6F', $row['created_on'] )
+			),
 			'origin' => $this->config->origin(),
 			'environment' => $this->config->environment(),
 		);
